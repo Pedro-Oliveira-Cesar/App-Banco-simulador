@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOX Digital Bank - Conta</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="conta.css" />
+  </head>
+
+  <body>
+    <div class="conta-container">
+
+      <!-- ================= HEADER ================= -->
+      <div class="header">
+
+        <div class="user-info">
+          <h3 id="nomeUsuario">Carregando...</h3>
+          <p id="agenciaUsuario">Agência ...</p>
+          <p id="contaUsuario">Conta ...</p>
+        </div>
+
+        <div class="header-right">
+          <img src="imagens/logo superior.png" width="45" alt="logo" />
+          <button class="botao-sair" id="btnSair">Sair</button>
+        </div>
+
+      </div>
+
+      <!-- ================= SALDO ================= -->
+      <div class="saldo-card">
+        <h3>Conta <span style="float:right;">Extrato &gt;</span></h3>
+        <h2 id="saldoUsuario">R$ 0,00</h2>
+        <button>Guardar na caixinha</button>
+      </div>
+
+      <!-- ================= AÇÕES ================= -->
+      <div class="acoes">
+        <div id="abrirPix">
+          <img src="imagens/pixx.png" alt="Pix" />
+          <span>Pix</span>
+        </div>
+
+        <div>
+          <img src="imagens/transação.png" alt="Transferência" />
+          <span>Transferência</span>
+        </div>
+
+        <div>
+          <img src="imagens/boleto.png" alt="Boleto" />
+          <span>Pagar boleto</span>
+        </div>
+      </div>
+
+      <!-- ================= CARTÃO ================= -->
+      <div class="cartao">
+        <p>
+          Cartão de crédito
+          <span class="seta" id="abrirExtrato">→</span>
+        </p>
+        <p>Fatura atual</p>
+        <p class="valor">R$ 1380,54</p>
+        <p>Limite disponível de R$ 890,60</p>
+      </div>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+
+      // botão sair
+      document.getElementById("btnSair").addEventListener("click", () => {
+        localStorage.removeItem("usuarioLogado");
+        window.location.href = "index.html";
+      });
+
+      // abrir extrato
+      document.getElementById("abrirExtrato").addEventListener("click", () => {
+        window.location.href = "extrato.html";
+      });
+
+      // abrir pix
+      document.getElementById("abrirPix").addEventListener("click", () => {
+        window.location.href = "pix.html";
+      });
+
+      // pegar usuário logado
+      const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+      if (!usuarioLogado) {
+        window.location.href = "index.html";
+      }
+
+      // atualizar nome
+      document.getElementById("nomeUsuario").innerText = usuarioLogado.nome;
+
+      async function carregarInfo() {
+        try {
+          const resposta = await fetch(`http://localhost:3000/saldo/${usuarioLogado.id}`);
+          const dados = await resposta.json();
+
+          const saldo = Number(dados.saldo || 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+          });
+
+          document.getElementById("saldoUsuario").innerText = saldo;
+
+          document.getElementById("agenciaUsuario").innerText = "Agência 0001";
+          document.getElementById("contaUsuario").innerText =
+            "Conta " + String(usuarioLogado.id).padStart(6, "0") + "-0";
+
+        } catch (err) {
+          console.error(err);
+          alert("Erro ao carregar dados!");
+        }
+      }
+
+      carregarInfo();
+
+    </script>
+
+  </body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="globals.css" />
+  <link rel="stylesheet" href="cadastrook.css" />
+  <title>Conta criada</title>
+</head>
+
+<body>
+  <div class="modelo-iphone">
+
+    <!-- Título de Sucesso -->
+    <h2 class="titulo-ok">Conta criada com sucesso!</h2>
+
+    <!-- Texto explicativo -->
+    <p class="texto-ok">
+      Seu cadastro foi concluído.<br>
+      Agora você já pode acessar sua conta normalmente.
+    </p>
+
+    <!-- Botão voltar -->
+    <button class="botao-voltar" id="btnVoltar">
+      Voltar ao início
+    </button>
+
+  </div>
+
+  <script>
+    document.getElementById("btnVoltar").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>
+

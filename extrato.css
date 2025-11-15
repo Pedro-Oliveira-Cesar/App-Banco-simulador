@@ -1,0 +1,187 @@
+body {
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+.extrato-container {
+  width: 393px;
+  height: 852px;
+  background-color: #1b1c20;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  color: white;
+  position: relative;
+  overflow-y: auto;
+}
+
+/* === CABEÇALHO === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info img {
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+}
+
+.user-text h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.user-text p {
+  margin: 2px 0;
+  font-size: 13px;
+  color: #d3d3d3;
+}
+
+.voltar {
+  margin-top: 15px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* === CARTÃO DE SALDO === */
+.saldo-card {
+  background-color: #b0255a;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.saldo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saldo-topo h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #f7d8e2;
+}
+
+.saldo-topo img {
+  width: 20px;
+  height: 20px;
+}
+
+.saldo-card h2 {
+  margin: 10px 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.saldo-card button {
+  background-color: #9b1b50;
+  border: none;
+  color: white;
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* === HISTÓRICO === */
+.historico {
+  background-color: #2b2c30;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 25px;
+}
+
+.historico-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.historico-top h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.historico-top img {
+  width: 15px;
+  height: 15px;
+}
+
+/* 🔥 CAIXA DE PESQUISA CORRIGIDA */
+.search-bar {
+  background-color: #dcdcdc;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  height: 30px;
+  margin: 12px 0;
+  padding: 0 10px;
+  font-size: 14px;
+  color: #333;
+
+  /* Correções */
+  box-sizing: border-box;  
+  display: block;
+}
+
+.item-historico {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #3a3b40;
+}
+
+.item-historico:last-child {
+  border-bottom: none;
+}
+
+.info-transacao p {
+  margin: 3px 0;
+  font-size: 13px;
+}
+
+.valor {
+  text-align: right;
+}
+
+.valor p {
+  margin: 3px 0;
+  font-size: 13px;
+}
+
+.valor strong {
+  font-size: 15px;
+}
+
+.ver-mais {
+  color: #b0255a;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ver-mais:hover {
+  text-decoration: underline;
+}
+
+
+
+
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIX Enviado</title>
+
+  <link rel="stylesheet" href="globals.css" />
+  <link rel="stylesheet" href="pixsucesso.css" />
+</head>
+
+<body>
+  <div class="sucesso-container">
+
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div></div>
+      <h3>Pix enviado</h3>
+      <img src="imagens/logo superior.png" alt="logo" class="logo" />
+    </header>
+
+    <div class="conteudo">
+
+      <div class="icone-sucesso">
+        <img src="imagens/checked.png" alt="Sucesso" />
+      </div>
+
+      <h2>PIX enviado!</h2>
+
+      <p id="textoConfirmacao" class="mensagem"></p>
+
+      <button id="btnVoltarConta" class="btn-voltar">
+        Voltar para a conta
+      </button>
+
+    </div>
+  </div>
+
+<script>
+// carregar dados do último PIX
+const ultimoPix = JSON.parse(localStorage.getItem("ultimoPix"));
+
+if (!ultimoPix) {
+  alert("Erro: informação do PIX não encontrada.");
+  window.location.href = "conta.html";
+}
+
+// formatar valor
+const valorFormatado = Number(ultimoPix.valor).toLocaleString("pt-BR", {
+  style: "currency",
+  currency: "BRL"
+});
+
+// preencher texto
+document.getElementById("textoConfirmacao").innerHTML = `
+  O valor de <strong>${valorFormatado}</strong> foi enviado para
+  <strong>${ultimoPix.nome}</strong> com sucesso!
+`;
+
+// botão voltar
+document.getElementById("btnVoltarConta").addEventListener("click", () => {
+  window.location.href = "conta.html";
+});
+</script>
+
+</body>
+</html>

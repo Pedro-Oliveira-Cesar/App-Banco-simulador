@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="tituloPagina">Extrato Bancário</title>
+    <link rel="stylesheet" href="extrato.css" />
+  </head>
+
+  <body>
+    <div class="extrato-container">
+
+      <!-- Cabeçalho -->
+      <header class="header">
+        <div class="user-info">
+          <img src="imagens/logo superior.png" alt="Foto de perfil" />
+          <div class="user-text">
+            <h3 id="nomeUsuario">Carregando...</h3>
+            <p>Agência <span id="agenciaUsuario"></span></p>
+            <p>Conta <span id="contaUsuario"></span></p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Voltar -->
+      <div class="voltar">←</div>
+
+      <!-- Card de Saldo -->
+      <section class="saldo-card">
+        <div class="saldo-topo">
+          <h3>Conta</h3>
+          <img src="imagens/Escondido.png" alt="Olho" />
+        </div>
+        <h4>Saldo</h4>
+        <h2 id="saldoUsuario">R$ 0,00</h2>
+        <button>Guardar na caixinha</button>
+      </section>
+
+      <!-- Histórico -->
+      <section class="historico">
+        <div class="historico-top">
+          <h3>Histórico</h3>
+          <img src="imagens/informacao.png" alt="Ícone" />
+        </div>
+
+        <!-- Correção para centralizar a barra -->
+        <div style="padding: 0 5px;">
+          <input type="text" placeholder="Buscar" class="search-bar" />
+        </div>
+
+        <!-- LISTA DINÂMICA REAL -->
+        <div id="listaExtrato"></div>
+
+      </section>
+
+    </div>
+
+    <!-- SCRIPT DINÂMICO -->
+    <script>
+      const user = JSON.parse(localStorage.getItem("usuarioLogado"));
+      if (!user) window.location.href = "index.html";
+
+      // Preencher informações
+      document.getElementById("nomeUsuario").innerText = user.nome;
+      document.getElementById("agenciaUsuario").innerText = user.agencia || "0001";
+      document.getElementById("contaUsuario").innerText = user.conta || "000000-0";
+      document.getElementById("tituloPagina").innerText =
+        "Extrato Bancário - " + user.nome;
+
+      // voltar
+      document.querySelector(".voltar").addEventListener("click", () => {
+        window.location.href = "conta.html";
+      });
+
+      // ============================
+      // BUSCAR SALDO REAL
+      // ============================
+      async function carregarSaldo() {
+        const r = await fetch(`http://localhost:3000/saldo/${user.id}`);
+        const dados = await r.json();
+
+        document.getElementById("saldoUsuario").innerText =
+          "R$ " + Number(dados.saldo).toFixed(2).replace(".", ",");
+      }
+
+      // ============================
+      // BUSCAR EXTRATO REAL
+      // ============================
+      async function carregarExtrato() {
+        const r = await fetch(`http://localhost:3000/transacoes/${user.id}`);
+        const lista = await r.json();
+
+        let html = "";
+
+        lista.forEach((t) => {
+          const dataObj = new Date(t.data);
+          const data =
+            dataObj.toLocaleDateString("pt-BR") +
+            " " +
+            dataObj.toLocaleTimeString("pt-BR").slice(0, 5);
+
+          const valor = Number(t.valor).toFixed(2).replace(".", ",");
+
+          const enviado = t.origem_user == user.id;
+          const nome = enviado ? t.nome_destino : t.nome_origem;
+
+          html += `
+            <div class="item-historico">
+
+              <div class="info-transacao">
+                <p><strong>${nome}</strong></p>
+                <p>${data} PIX</p>
+              </div>
+
+              <div class="valor">
+                <p>
+                  <strong style="color:${enviado ? '#ff4d4d' : '#5aff5a'}">
+                    ${enviado ? "-" : "+"} R$ ${valor}
+                  </strong>
+                </p>
+
+                <!-- SALVANDO TRANSACAO AO CLICAR -->
+                <a class="ver-mais" href="informacaopix.html"
+                  onclick='localStorage.setItem("transacaoSelecionada", JSON.stringify(${JSON.stringify(
+                    t
+                  )}))'>
+                  Ver mais
+                </a>
+              </div>
+
+            </div>
+          `;
+        });
+
+        document.getElementById("listaExtrato").innerHTML = html;
+      }
+
+      carregarSaldo();
+      carregarExtrato();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

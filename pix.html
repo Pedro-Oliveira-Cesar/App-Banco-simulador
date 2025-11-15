@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NOX Digital Bank - Pix</title>
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="pix.css" />
+  </head>
+
+  <body>
+    <div class="pix-container">
+
+      <div class="header">
+        <div class="voltar" id="voltarConta">←</div>
+        <h3>Área Pix</h3>
+        <img src="imagens/logo superior.png" width="45" alt="logo" />
+      </div>
+
+      <div class="pix-content">
+        <div class="pix-icon">
+          <img src="imagens/pixx.png" alt="Ícone Pix" />
+        </div>
+
+        <p class="pix-label">Pix</p>
+
+        <input
+          type="text"
+          id="chavePix"
+          placeholder="CPF, número de telefone ou e-mail"
+          class="campo-pix"
+        />
+
+        <button class="botao-enviar" id="btnContinuarPix">Continuar</button>
+      </div>
+    </div>
+
+    <script>
+      // 🔙 SETA VOLTAR
+      document.getElementById("voltarConta").addEventListener("click", () => {
+        window.location.href = "conta.html";
+      });
+
+      // PEGAR USUÁRIO LOGADO
+      const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+      if (!usuarioLogado) window.location.href = "index.html";
+
+      // BOTÃO CONTINUAR
+      document.getElementById("btnContinuarPix").addEventListener("click", async () => {
+        const chave = document.getElementById("chavePix").value.trim();
+
+        if (!chave) {
+          alert("Digite uma chave PIX!");
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:3000/buscar-usuario-cpf", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cpf: chave }),
+          });
+
+          const dados = await response.json();
+
+          if (dados.status !== "ok") {
+            alert("Usuário não encontrado!");
+            return;
+          }
+
+          // salvar destino temporário
+          localStorage.setItem("destinoPix", JSON.stringify(dados.user));
+
+          window.location.href = "pixvalor.html";
+
+        } catch (e) {
+          console.error(e);
+          alert("Erro ao buscar usuário.");
+        }
+      });
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+

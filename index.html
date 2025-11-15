@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <title>NOX Bank - Login</title>
+</head>
+
+<body>
+  <div class="modelo-iphone">
+
+    <img class="informacao" src="imagens/informacao.png" alt="Informações" />
+    <img class="suporte" src="imagens/suporte.png" alt="Suporte" />
+
+    <img class="logo-banco" src="imagens/logo-banco.png" alt="Logo do banco" />
+
+    <div class="preencher-login">
+      <input id="cpf" type="text" class="input-login" placeholder="CPF" required />
+      <img class="image" src="imagens/login.png" alt="ícone login" />
+    </div>
+
+    <div class="preencher-senha">
+      <input id="senha" type="password" class="input-senha" placeholder="Senha" required />
+      <img class="sem" src="imagens/Escondido.png" alt="ícone senha" />
+    </div>
+
+    <button class="ACESSAR" id="btnLogin">
+      <div class="text-wrapper-2">ACESSAR</div>
+    </button>
+
+    <div class="text-wrapper-3">Esqueci minha senha</div>
+    <a class="abrir-conta" href="cadastro.html">Abrir conta</a>
+  </div>
+<script>
+document.getElementById("btnLogin").addEventListener("click", async () => {
+
+    let cpf = document.getElementById("cpf").value.trim();
+    cpf = cpf.replace(/\D/g, ""); // remove máscara
+
+    const senha = document.getElementById("senha").value.trim();
+
+    if (!cpf || !senha) {
+        alert("Preencha todos os campos!");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:3000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cpf, senha }),
+        });
+
+        const dados = await response.json();
+
+        // ❌ API retornou erro
+        if (dados.status === "erro") {
+            alert(dados.message || "CPF ou senha incorretos!");
+            return;
+        }
+
+        // 🟢 LOGIN OK → salvar usuário
+        localStorage.setItem("usuarioLogado", JSON.stringify(dados.user));
+
+        alert("Login realizado com sucesso!");
+
+        window.location.href = "conta.html";
+
+    } catch (err) {
+        console.error("Erro:", err);
+        alert("Não foi possível conectar ao servidor.");
+    }
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atenção - PIX</title>
+  <link rel="stylesheet" href="pixatencao.css" />
+</head>
+
+<body>
+  <div class="pixatencao-container">
+
+    <!-- Cabeçalho -->
+    <header class="header">
+      <div class="user-info"></div>
+      <img src="imagens/logo superior.png" alt="Logo do banco" class="logo" />
+    </header>
+
+    <!-- Botão voltar -->
+    <div class="voltar" id="btnVoltar">←</div>
+
+    <!-- Conteúdo -->
+    <section class="conteudo">
+      <img src="imagens/alert.png" alt="Ícone de alerta" class="icone-alerta" />
+
+      <h2>Atenção</h2>
+
+      <p id="mensagemPix" class="mensagem"></p>
+
+      <!-- Botões -->
+      <div class="botoes">
+        <button class="btn cancelar" id="btnCancelar">
+          Cancelar envio
+        </button>
+
+        <button class="btn confirmar" id="btnConfirmar">
+          Confirmar assim mesmo
+        </button>
+      </div>
+    </section>
+  </div>
+
+<script>
+// VOLTAR
+document.getElementById("btnVoltar").addEventListener("click", () => {
+  window.location.href = "pixvalor.html";
+});
+
+// CANCELAR
+document.getElementById("btnCancelar").addEventListener("click", () => {
+  window.location.href = "conta.html";
+});
+
+// PEGAR DADOS DO LOCALSTORAGE
+const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+const destino = JSON.parse(localStorage.getItem("destinoPix"));
+const valorPix = Number(localStorage.getItem("valorPix"));
+
+// VERIFICAÇÃO
+if (!usuarioLogado || !destino || !valorPix) {
+  alert("Erro: informações insuficientes para o PIX.");
+  window.location.href = "pix.html";
+  throw new Error("Faltam informações no localStorage");
+}
+
+// TEXTO DINÂMICO
+document.getElementById("mensagemPix").innerHTML = `
+  Você está prestes a enviar um PIX para 
+  <strong>${destino.nome}</strong> 
+  no valor de <strong>R$ ${valorPix.toFixed(2).replace('.', ',')}</strong>.
+  <br><br>
+  Você recebeu um saldo recentemente nesse valor? Isso pode ser estorno.
+  <br>
+  Se for apenas um PIX comum, continue.
+`;
+
+// CONFIRMAR PIX
+document.getElementById("btnConfirmar").addEventListener("click", async () => {
+
+  try {
+    const resposta = await fetch("http://localhost:3000/pix", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        origem_id: usuarioLogado.id,
+        destino_id: destino.id,
+        valor: valorPix
+      })
+    });
+
+    const dados = await resposta.json();
+
+    if (dados.status === "ok") {
+
+      // salvar para tela de sucesso
+      localStorage.setItem("ultimoPix", JSON.stringify({
+        nome: destino.nome,
+        valor: valorPix
+      }));
+
+      // limpar valores anteriores
+      localStorage.removeItem("destinoPix");
+      localStorage.removeItem("valorPix");
+
+      window.location.href = "pixsucesso.html";
+
+    } else {
+      alert("Erro ao enviar PIX: " + dados.message);
+    }
+
+  } catch (err) {
+    console.error(err);
+    alert("Erro ao conectar com o servidor.");
+  }
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+

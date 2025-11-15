@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dados do PIX</title>
+    <link rel="stylesheet" href="informacaopix.css" />
+  </head>
+
+  <body>
+    <main class="dados-do-pix">
+
+      <!-- Cabeçalho -->
+      <header class="transaction-header">
+        <button
+          class="back-button"
+          aria-label="Voltar"
+          onclick="window.location.href='extrato.html'"
+        >
+          ←
+        </button>
+
+        <section class="transaction-summary">
+          <h1 id="nomeTransacao">Carregando...</h1>
+          <p class="valor" id="valorTransacao">R$ 0,00</p>
+          <time id="dataTransacao"></time>
+
+          <div class="transaction-type">
+            <span id="tipoTransacao">Transferência</span>
+            <span class="PIX">PIX</span>
+          </div>
+        </section>
+      </header>
+
+      <!-- Botões -->
+      <nav class="action-buttons">
+        <button class="action-button">
+          <img src="imagens/comprovante.png" alt="Ícone de comprovante" />
+          <span>Comprovante</span>
+        </button>
+
+        <button class="action-button" id="btnEstorno">
+          <img src="imagens/estorno.png" alt="Ícone de estorno" />
+          <span>Estorno</span>
+        </button>
+
+        <button class="action-button">
+          <img src="imagens/score.png" alt="Ícone de score" />
+          <span>Score</span>
+        </button>
+      </nav>
+
+      <!-- Detalhes -->
+      <section class="transaction-details">
+        <div class="detail-item">
+          <span>Nome</span>
+          <p id="detNome"></p>
+        </div>
+        <div class="linha"></div>
+
+        <div class="detail-item">
+          <span>Nome original</span>
+          <p id="detNomeOriginal"></p>
+        </div>
+        <div class="linha"></div>
+
+        <div class="detail-item">
+          <span>Instituição</span>
+          <p>BCO BRADESCO S.A.</p>
+        </div>
+        <div class="linha"></div>
+
+        <div class="detail-item">
+          <span>Categoria</span>
+          <p>Transferência</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCRIPT DINÂMICO CORRIGIDO -->
+    <script>
+      const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+      const transacao = JSON.parse(localStorage.getItem("transacaoSelecionada"));
+
+      if (!usuarioLogado || !transacao) {
+        alert("Erro ao carregar dados do PIX.");
+        window.location.href = "extrato.html";
+      }
+
+      // Nome exibido no topo
+      document.getElementById("nomeTransacao").innerText =
+        usuarioLogado.id === transacao.origem_user
+          ? transacao.nome_destino
+          : transacao.nome_origem;
+
+      // Valor
+      document.getElementById("valorTransacao").innerText =
+        "R$ " + Number(transacao.valor).toFixed(2).replace(".", ",");
+
+      // Data formatada
+      const dataObj = new Date(transacao.data);
+      document.getElementById("dataTransacao").innerText =
+        dataObj.toLocaleDateString("pt-BR") +
+        " - " +
+        dataObj.toLocaleTimeString("pt-BR");
+
+      // Tipo: enviada ou recebida
+      document.getElementById("tipoTransacao").innerText =
+        transacao.origem_user === usuarioLogado.id
+          ? "Transferência enviada"
+          : "Transferência recebida";
+
+      // Nome completo com seta
+      document.getElementById("detNome").innerText =
+        transacao.nome_origem + " → " + transacao.nome_destino;
+
+      // Nome original
+      document.getElementById("detNomeOriginal").innerText =
+        transacao.nome_destino.toUpperCase();
+
+      // Botão de estorno
+      document.getElementById("btnEstorno").addEventListener("click", () => {
+        localStorage.removeItem("transacaoEstorno");
+        localStorage.setItem("transacaoEstorno", JSON.stringify(transacao));
+
+        window.location.href = "reembolso1.html";
+      });
+    </script>
+
+  </body>
+</html>
+
+
+
+

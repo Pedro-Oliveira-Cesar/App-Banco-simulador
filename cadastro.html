@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="globals.css" />
+  <link rel="stylesheet" href="cadastro.css" />
+  <title>NOX Bank - Cadastro</title>
+</head>
+
+<body>
+  <div class="modelo-iphone">
+
+    <!-- Título -->
+    <h2 class="titulo-cadastro">Criar conta</h2>
+
+    <!-- Campos -->
+    <div class="campo campo1">
+      <input id="nome" type="text" placeholder="Nome completo" class="input-cadastro" />
+    </div>
+
+    <div class="campo campo2">
+      <input id="cpf" type="text" placeholder="CPF" class="input-cadastro" />
+    </div>
+
+    <div class="campo campo3">
+      <input id="cep" type="text" placeholder="CEP" class="input-cadastro" />
+    </div>
+
+    <div class="campo campo4">
+      <input id="senha" type="password" placeholder="Senha" class="input-cadastro" />
+    </div>
+
+    <!-- Botão -->
+    <button class="botao-cadastrar" id="btnCadastrar">
+      <div class="text-wrapper-2">Cadastrar</div>
+    </button>
+
+    <!-- Voltar -->
+    <a class="voltar-login" href="index.html">Já tenho conta</a>
+
+  </div>
+
+<script>
+
+// MÁSCARA CPF
+document.getElementById("cpf").addEventListener("input", (e) => {
+  let v = e.target.value.replace(/\D/g, "");
+  if (v.length > 11) v = v.slice(0, 11);
+
+  e.target.value = v
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+});
+
+// MÁSCARA CEP
+document.getElementById("cep").addEventListener("input", (e) => {
+  let v = e.target.value.replace(/\D/g, "");
+  if (v.length > 8) v = v.slice(0, 8);
+  e.target.value = v.replace(/(\d{5})(\d)/, "$1-$2");
+});
+
+// BUSCA CEP
+document.getElementById("cep").addEventListener("blur", () => {
+  const cep = document.getElementById("cep").value.replace(/\D/g, "");
+
+  if (cep.length === 8) {
+    fetch(`https://brasilapi.com.br/api/cep/v2/${cep}`)
+      .then(res => res.json())
+      .then(data => console.log("CEP encontrado:", data))
+      .catch(() => alert("CEP não encontrado"));
+  }
+});
+
+// BOTÃO CADASTRAR
+document.getElementById("btnCadastrar").addEventListener("click", async () => {
+
+  const nome = document.getElementById("nome").value.trim();
+  const cpf = document.getElementById("cpf").value.replace(/\D/g, "");
+  const cep = document.getElementById("cep").value.replace(/\D/g, "");
+  const senha = document.getElementById("senha").value.trim();
+
+  if (!nome || !cpf || !cep || !senha) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  if (cpf.length !== 11) {
+    alert("CPF inválido!");
+    return;
+  }
+
+  if (cep.length !== 8) {
+    alert("CEP inválido!");
+    return;
+  }
+
+  try {
+    const resposta = await fetch("http://localhost:3000/cadastro", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nome, cpf, cep, senha }),
+    });
+
+    const dados = await resposta.json();
+
+    // ERRO DA API
+    if (dados.status === "erro") {
+      alert(dados.message);
+      return;
+    }
+
+    // SUCESSO
+    alert("Cadastro realizado com sucesso!");
+
+    // SALVAR USUÁRIO
+    localStorage.setItem("usuarioLogado", JSON.stringify(dados.user));
+
+    // REDIRECIONA PARA A PÁGINA DE OK
+    window.location.href = "cadastrook.html";
+
+  } catch (erro) {
+    console.error("Erro:", erro);
+    alert("Erro ao conectar no servidor.");
+  }
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

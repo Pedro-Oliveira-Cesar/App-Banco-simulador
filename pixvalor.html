@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOX Digital Bank - Valor do Pix</title>
+
+  <!-- CSS GLOBAL -->
+  <link rel="stylesheet" href="globals.css" />
+
+  <!-- CSS ESPECÍFICO DO VALOR -->
+  <link rel="stylesheet" href="pixvalor.css" />
+</head>
+
+<body>
+  <div class="pixvalor-container">
+
+    <div class="header">
+      <div class="voltar" id="voltarPixValor">←</div>
+      <h3>Enviar Pix</h3>
+      <img src="imagens/logo superior.png" alt="logo" />
+    </div>
+
+    <div class="pixvalor-content">
+
+      <div class="pixvalor-icon">
+        <img src="imagens/pixx.png" alt="Ícone Pix" />
+      </div>
+
+      <p class="pixvalor-label">Digite o valor</p>
+
+      <input
+        id="valorPix"
+        type="number"
+        min="1"
+        placeholder="0,00"
+        class="campo-valor"
+      />
+
+      <button id="btnEnviarPix" class="btn-pix-enviar">Enviar Pix</button>
+
+    </div>
+
+  </div>
+
+<script>
+  // voltar
+  document.getElementById("voltarPixValor").addEventListener("click", () => {
+    window.location.href = "pix.html";
+  });
+
+  // conferir usuário logado
+  const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
+  if (!usuarioLogado) window.location.href = "index.html";
+
+  // pegar destino já salvo na tela anterior
+  const destino = JSON.parse(localStorage.getItem("destinoPix"));
+  if (!destino) {
+    alert("Nenhum destinatário selecionado!");
+    window.location.href = "pix.html";
+    throw new Error("Destino não encontrado.");
+  }
+
+  // 👉 NÃO envia pix aqui!
+  // 👉 Apenas salva o valor e vai para tela de ATENÇÃO
+
+  document.getElementById("btnEnviarPix").addEventListener("click", () => {
+    const valor = Number(document.getElementById("valorPix").value);
+
+    if (!valor || valor <= 0) {
+      alert("Digite um valor válido!");
+      return;
+    }
+
+    // salva o valor digitado para a próxima tela
+    localStorage.setItem("valorPix", valor);
+
+    // agora sim vai para a tela pixatencao
+    window.location.href = "pixatencao.html";
+  });
+</script>
+
+</body>
+</html>
+

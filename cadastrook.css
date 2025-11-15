@@ -1,0 +1,62 @@
+body {
+  background-color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.modelo-iphone {
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(48, 49, 56, 0.87) 0%,
+    rgba(27, 28, 32, 0.87) 100%
+  );
+  width: 393px;
+  height: 852px;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* Título */
+.titulo-ok {
+  margin-top: 150px;
+  font-size: 26px;
+  color: #ffffff;
+  font-family: "Istok Web-Bold", Helvetica;
+  font-weight: 700;
+}
+
+/* Texto */
+.texto-ok {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 22px;
+  color: #ffffff;
+  font-family: "Istok Web-Regular", Helvetica;
+}
+
+/* Botão */
+.botao-voltar {
+  margin-top: 40px;
+  width: 260px;
+  height: 50px;
+  background: linear-gradient(90deg, rgba(159,17,70,1) 0%, rgba(186,32,91,1) 100%);
+  border: none;
+  border-radius: 7px;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  font-family: "Istok Web-Bold", Helvetica;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.botao-voltar:hover {
+  opacity: 0.9;
+}
+

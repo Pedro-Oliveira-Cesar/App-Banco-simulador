@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reembolso concluído</title>
+
+    <!-- Mesmo CSS do reembolso1 -->
+    <link rel="stylesheet" href="reembolso1.css" />
+  </head>
+
+  <body>
+    <main class="reembolso">
+
+      <!-- Voltar -->
+      <button type="button" class="voltar" onclick="history.back()">←</button>
+
+      <!-- Logo -->
+      <img class="logo" src="imagens/logo superior.png" alt="Logo do banco" />
+
+      <!-- Conteúdo -->
+      <div class="conteudo">
+        <h1 class="nome" id="nome">Carregando...</h1>
+
+        <p class="mensagem" id="mensagem">
+          Carregando informações...
+        </p>
+
+        <!-- Botão final -->
+        <button class="confirmar" id="btnContinuar">
+          <span>Continuar</span>
+        </button>
+      </div>
+
+    </main>
+
+    <script>
+      //-------------------------------------------
+      // PEGAR A INFO DO ESTORNO SALVA NO PASSO 1
+      //-------------------------------------------
+      const estorno = JSON.parse(localStorage.getItem("estornoInfo"));
+
+      if (!estorno) {
+        alert("Erro: dados do estorno não encontrados.");
+        window.location.href = "conta.html";
+      }
+
+      //-------------------------------------------
+      // PREENCHER CAMPOS
+      //-------------------------------------------
+      document.getElementById("nome").innerText = estorno.nome;
+
+      document.getElementById("mensagem").innerHTML = `
+        Reembolso realizado com sucesso!<br><br>
+        O valor de <strong>R$ ${estorno.valor}</strong>
+        foi devolvido para a conta de <strong>${estorno.nome}</strong>.<br>
+        A transação foi concluída e o valor já está disponível na conta de destino.
+      `;
+
+      //-------------------------------------------
+      // BOTÃO CONTINUAR
+      //-------------------------------------------
+      document.getElementById("btnContinuar").addEventListener("click", () => {
+        localStorage.removeItem("estornoInfo");
+        window.location.href = "conta.html";
+      });
+    </script>
+
+  </body>
+</html>
+

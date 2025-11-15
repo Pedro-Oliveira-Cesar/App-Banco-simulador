@@ -1,0 +1,86 @@
+body {
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+.sucesso-container {
+  width: 393px;
+  height: 852px;
+  background: radial-gradient(circle at top, #1c1d21 0%, #101012 100%);
+  border-radius: 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+  padding: 25px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #aaa;
+}
+
+.logo {
+  width: 45px;
+}
+
+.conteudo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.icone-sucesso {
+  width: 90px;
+  height: 90px;
+  background-color: #2d2e33;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icone-sucesso img {
+  width: 50px;
+}
+
+.mensagem {
+  font-size: 16px;
+  color: #ddd;
+  text-align: center;
+  line-height: 1.5;
+  width: 80%;
+}
+
+.btn-voltar {
+  width: 80%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background-color: #b0255a;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-voltar:hover {
+  background-color: #9b1b50;
+}
